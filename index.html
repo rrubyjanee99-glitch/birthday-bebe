@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a;
+  color: white;
+  overflow: hidden;
+}
+
+#startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.active {
+  opacity: 1;
+}
+
+.text {
+  max-width: 500px;
+  font-size: 1.1em;
+  line-height: 1.8em;
+  white-space: pre-line;
+}
+
+button {
+  position: absolute;
+  bottom: 40px;
+  background: transparent;
+  border: 1px solid white;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen" onclick="startExperience()">
+  <h1>Tap to Start 🤍</h1>
+</div>
+
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/7h6n3y.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide active"><div class="text" data-text="Selamat ulang tahun, sayangku Atep 🤍
+semoga hidup kamu pelan-pelan menjadi lebih tenang"></div></div>
+
+<div class="slide"><div class="text" data-text="Hari ini tentang kamu
+tentang perjalanan yang sudah kamu lewati
+dan semua hal baik yang sedang kamu tuju"></div></div>
+
+<div class="slide"><div class="text" data-text="Aku tau kamu nggak selalu cerita semuanya
+tapi aku tau kamu selalu berusaha
+
+dan itu cukup buat aku bangga sama kamu"></div></div>
+
+<div class="slide"><div class="text" data-text="Aku nggak minta kamu jadi sempurna
+
+Aku cuma berharap…
+hidup kamu jadi lebih tenang
+hati kamu lebih kuat
+dan langkah kamu selalu dipermudah"></div></div>
+
+<div class="slide"><div class="text" data-text="Semoga semua yang kamu kejar
+nggak cuma kamu dapatkan
+tapi juga bikin kamu bahagia
+
+bukan sekadar berhasil,
+tapi juga merasa cukup"></div></div>
+
+<div class="slide"><div class="text" data-text="Kalau suatu hari kamu capek
+dan dunia terasa berat
+
+semoga kamu tetap punya alasan
+untuk lanjut sedikit lagi"></div></div>
+
+<div class="slide"><div class="text" data-text="Mungkin aku nggak selalu bilang
+tapi aku selalu nyebut nama kamu di doa aku
+
+berharap kamu dijaga
+bahkan di saat aku nggak ada di samping kamu"></div></div>
+
+<div class="slide"><div class="text" data-text="Happy Birthday 🤍
+Semoga hidup kamu selalu menemukan jalannya
+
+dan semua doa ini…
+datangnya dari aku, Devina 🤍"></div></div>
+
+<button onclick="nextSlide()">Next</button>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let texts = document.querySelectorAll(".text");
+let index = 0;
+
+function typeWriter(element, text, speed = 40) {
+  element.innerHTML = "";
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+function showSlide(i) {
+  slides.forEach(s => s.classList.remove("active"));
+  slides[i].classList.add("active");
+  let el = texts[i];
+  typeWriter(el, el.getAttribute("data-text"));
+}
+
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+function startExperience() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("music").play();
+  showSlide(0);
+}
+</script>
+
+</body>
+</html>
